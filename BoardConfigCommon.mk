@@ -87,7 +87,7 @@ BOARD_AVB_ENABLE := false
 ifeq ($(TARGET_DEVICE),a40)
 $(call soong_config_set,samsungCameraVars,extra_ids,50)
 endif
-$(call soong_config_set,samsungCameraVars,usage_64bit,true)
+$(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
 
 # Display
 TARGET_SCREEN_DENSITY := 420
@@ -153,7 +153,7 @@ OVERRIDE_ENABLE_UFFD_GC := false
 TARGET_COPY_OUT_VENDOR := vendor
 
 # Vibrator
-$(call soong_config_set,samsungVibratorVars,duration_amplitude,true)
+$(call soong_config_set_bool,samsungVibratorVars,duration_amplitude,true)
 
 # VNDK
 BOARD_VNDK_VERSION := current
