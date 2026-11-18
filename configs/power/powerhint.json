@@ -1,33 +1,26 @@
 {
     "Nodes": [
         {
-            "Name": "CPULittleClusterIOIsBusy",
-            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy",
+            "Name": "CPULittleMinFreq",
+            "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
             "Values": [
-                "0",
-                "1"
+                "1352000",
+                "1144000",
+                "902000",
+                "449000"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 3,
             "ResetOnInit": true
         },
         {
-            "Name": "CPUBoostPulse",
-            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/boostpulse",
+            "Name": "CPUBigMinFreq",
+            "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
             "Values": [
-                "0",
-                "1"
+                "1560000",
+                "1144000",
+                "936000"
             ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "CPUBigClusterIOIsBusy",
-            "Path": "/sys/devices/system/cpu/cpu6/cpufreq/interactive/io_is_busy",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -53,21 +46,33 @@
     "Actions": [
         {
             "PowerHint": "INTERACTION",
-            "Node": "CPULittleClusterIOIsBusy",
-            "Duration": 0,
-            "Value": "1"
+            "Node": "CPULittleMinFreq",
+            "Duration": 160,
+            "Value": "1144000"
         },
         {
             "PowerHint": "INTERACTION",
-            "Node": "CPUBoostPulse",
-            "Duration": 0,
-            "Value": "1"
+            "Node": "CPUBigMinFreq",
+            "Duration": 160,
+            "Value": "1144000"
         },
         {
-            "PowerHint": "INTERACTION",
-            "Node": "CPUBigClusterIOIsBusy",
-            "Duration": 0,
-            "Value": "1"
+            "PowerHint": "LAUNCH",
+            "Node": "CPULittleMinFreq",
+            "Duration": 1200,
+            "Value": "1352000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBigMinFreq",
+            "Duration": 1200,
+            "Value": "1560000"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CPULittleMinFreq",
+            "Duration": 80,
+            "Value": "902000"
         },
         {
             "PowerHint": "DOUBLE_TAP_TO_WAKE",
