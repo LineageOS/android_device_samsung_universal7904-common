@@ -92,6 +92,9 @@ $(call soong_config_set,samsungCameraVars,extra_ids,50)
 endif
 $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
 
+# libcsc defaults to scaler instance 1 (/dev/m2m1shot_scaler1); only scaler0 exists
+$(call soong_config_set,libcsc,DEFAULT_CSC_HW,4)
+
 # Display
 TARGET_SCREEN_DENSITY := 420
 
