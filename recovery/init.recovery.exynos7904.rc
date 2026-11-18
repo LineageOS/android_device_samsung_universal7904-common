@@ -1,5 +1,6 @@
 on init
     setprop sys.usb.configfs 1
+    setprop sys.usb.controller 13600000.dwc3
 
 on fs
     wait /dev/block/platform/13500000.dwmmc0
