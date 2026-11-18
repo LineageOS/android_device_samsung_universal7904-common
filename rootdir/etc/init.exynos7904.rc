@@ -382,6 +382,9 @@ on boot
     write /dev/cpuset/foreground/selective_boost 1
     write /dev/cpuset/cameraserver/selective_boost 1
 
+    # Keep foreground threads off the little cluster: 50% uclamp floor
+    write /dev/cpuctl/top-app/cpu.uclamp.min 50
+
 # Permission for UART SWITCH
     chmod 0660 /sys/class/sec/switch/uart_sel
     chown system system /sys/class/sec/switch/uart_sel
