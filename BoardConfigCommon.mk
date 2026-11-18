@@ -83,6 +83,10 @@ $(call soong_config_set,arm_gralloc,MFC_CHROMA_VALIGN,$(BOARD_MFC_CHROMA_VALIGN)
 # Gralloc: allow mapper 2.x
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
 
+# libexynoscamera3 inlines libhwjpeg accessors built with the Samsung
+# 17-plane V4L2 UAPI
+$(call soong_config_set_bool,libhwjpeg,HWJPEG_SAMSUNG_LEGACY_V4L2,true)
+
 # AVB (only needed for signing)
 BOARD_AVB_ENABLE := false
 
