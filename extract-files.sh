@@ -35,6 +35,10 @@ function blob_fixup {
 	vendor/lib64/hw/vendor.samsung.hardware.gnss@2.0-impl.so)
 		"$PATCHELF" --remove-needed libhwbinder.so "$2"
 		;;
+	vendor/bin/hw/gpsd)
+		"$PATCHELF" --replace-needed libssl.so libssl-v33.so "$2"
+		"$PATCHELF" --replace-needed libcrypto.so libcrypto-v33.so "$2"
+		;;
 	vendor/lib64/libkeymaster_helper_vendor.so)
 		add_needed_if_missing libshim_keymaster.so "$2"
 		;;

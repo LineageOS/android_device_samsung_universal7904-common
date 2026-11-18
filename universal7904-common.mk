@@ -81,7 +81,9 @@ PRODUCT_PACKAGES += \
 # GPS
 PRODUCT_PACKAGES += \
     android.frameworks.sensorservice@1.0.vendor \
-    android.hardware.gnss@2.1.vendor
+    android.hardware.gnss@2.1.vendor \
+    libcrypto-v33 \
+    libssl-v33
 
 # Graphics
 PRODUCT_PACKAGES += \
