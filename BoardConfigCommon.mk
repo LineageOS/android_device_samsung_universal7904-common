@@ -80,6 +80,9 @@ include hardware/samsung_slsi-linaro/config/BoardConfigCommon.mk
 # Gralloc: HEVC encoder chroma alignment
 $(call soong_config_set,arm_gralloc,MFC_CHROMA_VALIGN,$(BOARD_MFC_CHROMA_VALIGN))
 
+# Gralloc: allow mapper 2.x
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
+
 # AVB (only needed for signing)
 BOARD_AVB_ENABLE := false
 
