@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<overlay>
+    <item target="xml/carrier_config_override" value="@xml/universal7904_carrier_config_override" />
+</overlay>

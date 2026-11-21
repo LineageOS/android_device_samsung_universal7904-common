@@ -333,3 +333,4 @@ PRODUCT_CFI_INCLUDE_PATHS += hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_li
 
 # IMS
 $(call inherit-product, hardware/lineage/generic-ims/ims.mk)
+PRODUCT_PACKAGES += Universal7904CarrierSettingsOverlay

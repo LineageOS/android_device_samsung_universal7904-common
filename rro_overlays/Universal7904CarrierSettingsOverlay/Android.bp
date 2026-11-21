@@ -1,0 +1,5 @@
+runtime_resource_overlay {
+    name: "Universal7904CarrierSettingsOverlay",
+    vendor: true,
+    sdk_version: "current",
+}
