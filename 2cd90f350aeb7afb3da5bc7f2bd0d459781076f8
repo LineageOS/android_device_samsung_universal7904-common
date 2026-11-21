@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb8b67d_f38b942e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38440
+      },
+      "writtenOn": "2026-11-21T09:26:52Z",
+      "side": 1,
+      "message": "patchelf appends the new dynamic data after gpsd\u0027s embedded Kepler firmware, and gpsd looks for that firmware from EOF, so GPS crash-looped (KEP M0 HARDFAULT). This splits the firmware off, patches the ELF, and re-appends it. Tested on device: no faults and a GPS fix.",
+      "revId": "2cd90f350aeb7afb3da5bc7f2bd0d459781076f8",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
