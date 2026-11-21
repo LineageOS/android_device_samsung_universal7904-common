@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from pathlib import Path
+
+from extract_utils.elf_parser import ELFFile
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -29,10 +32,40 @@ lib_fixups: lib_fixups_user_type = {
     libs_proto_3_9_1: lib_fixup_vendorcompat,
 }
 
-blob_fixups: blob_fixups_user_type = {
-    'vendor/bin/hw/gpsd': blob_fixup()
+def fixup_gpsd(ctx, file, file_path, *, tmp_dir):
+    # gpsd searches backwards from EOF for its embedded Kepler firmware.
+    patched_elf = Path(tmp_dir, 'gpsd')
+    with open(file_path, 'rb') as gpsd:
+        elf = ELFFile(gpsd)
+        ehdr = elf.ehdr
+        elf_end = max(
+            ehdr.e_ehsize,
+            ehdr.e_phoff + ehdr.e_phnum * ehdr.e_phentsize,
+            ehdr.e_shoff + ehdr.e_shnum * ehdr.e_shentsize,
+            *(phdr.p_offset + phdr.p_filesz for phdr in elf.iter_segments()),
+            *(
+                shdr.sh_offset + shdr.sh_size
+                for shdr in elf.iter_sections()
+                if shdr.sh_type != 8  # SHT_NOBITS
+            ),
+        )
+        patched_elf.write_bytes(gpsd.read(elf_end))
+        overlay = gpsd.read()
+
+    if not overlay[-32:].startswith((b'2148-', b'4148-')):
+        raise ValueError('gpsd is missing its Kepler firmware trailer')
+
+    fixup = (
+        blob_fixup()
         .replace_needed('libssl.so', 'libssl-v33.so')
-        .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so')
+    )
+    fixup.run(ctx, file, str(patched_elf))
+    Path(file_path).write_bytes(patched_elf.read_bytes() + overlay)
+
+
+blob_fixups: blob_fixups_user_type = {
+    'vendor/bin/hw/gpsd': blob_fixup().call(fixup_gpsd),
     (
         'vendor/bin/hw/rild',
         'vendor/lib64/libsec-ril-dsds.so',
