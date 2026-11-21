@@ -16,6 +16,23 @@
       "message": "Tested on an M20 (Türk Telekom, LTE, VoLTE): before this change an incoming call was rejected after 8 s with SIP 580 (QosReserveFailed) because radio HAL 1.4 can\u0027t report dedicated bearer QoS sessions. With the two keys off, the same incoming call rings within 1 s (180 Ringing) and can be answered. Applied as a vendor RRO; carrier config cache needs to refresh to pick it up.",
       "revId": "f2b53a9ef4271a09fbcc839d4c69f500d0e8e700",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220650fe_05ab1a5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37184
+      },
+      "writtenOn": "2026-11-21T16:13:08Z",
+      "side": 1,
+      "message": "I think you should just pick\n\nhttps://review.lineageos.org/c/LineageOS/android_device_samsung_universal9830-common/+/509903",
+      "revId": "f2b53a9ef4271a09fbcc839d4c69f500d0e8e700",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
