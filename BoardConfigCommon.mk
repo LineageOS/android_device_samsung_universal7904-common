@@ -27,11 +27,12 @@ TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
 # Must come before hwc.mk, which reads it into the HWC build
 BOARD_MINIMUM_DISPLAY_BRIGHTNESS := 1
 
-# Must come after TARGET_ARCH, hwc.mk checks it to pick 64-bit DECON addresses
-include hardware/samsung_slsi-linaro/config/BoardConfig7904.mk
+# Keep ION handle import enabled and leave the 7885 workaround off.
+BOARD_DISABLE_GRALLOC_ION_HANDLE_IMPORT := false
+BOARD_USES_GRALLOC_7885_WA := false
 
-# Gralloc: HEVC encoder chroma alignment
-$(call soong_config_set,arm_gralloc,MFC_CHROMA_VALIGN,$(BOARD_MFC_CHROMA_VALIGN))
+# Must come after TARGET_ARCH, hwc.mk checks it to pick 64-bit DECON addresses
+include hardware/samsung_slsi-linaro/config/BoardConfig7885.mk
 
 # Gralloc: allow mapper 2.x
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
