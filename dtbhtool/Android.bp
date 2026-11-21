@@ -1,3 +1,9 @@
+//
+// libdtbimg and mkdtbimg were carried over from LineageOS
+// android_hardware_samsung (lineage-23.2, eb7bb859e118) after it dropped
+// dtbhtool; see that repository's history for their authors.
+//
+
 cc_binary_host {
     name: "dtbhtoolExynos.universal7904",
     shared_libs: [
