@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebd9d01_a57fe9bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38440
+      },
+      "writtenOn": "2026-11-21T16:04:02Z",
+      "side": 1,
+      "message": "Tested on an M20 (Türk Telekom, LTE, VoLTE): before this change an incoming call was rejected after 8 s with SIP 580 (QosReserveFailed) because radio HAL 1.4 can\u0027t report dedicated bearer QoS sessions. With the two keys off, the same incoming call rings within 1 s (180 Ringing) and can be answered. Applied as a vendor RRO; carrier config cache needs to refresh to pick it up.",
+      "revId": "f2b53a9ef4271a09fbcc839d4c69f500d0e8e700",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
