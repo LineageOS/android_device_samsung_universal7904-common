@@ -5,7 +5,6 @@ vendor/etc/audio_board_info.xml
 vendor/etc/dolby/dax-default.xml
 vendor/etc/floating_feature.xml
 vendor/etc/mixer_gains.xml
-vendor/etc/mixer_paths.xml
 vendor/firmware/APBargeIn_AUDIO_SLSI.bin
 vendor/firmware/AP_AUDIO_SLSI.bin
 vendor/firmware/Tfa9896.cnt
