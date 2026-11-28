@@ -1,4 +1,5 @@
 get_prop(hal_audio_default, vendor_radio_prop)
+get_prop(hal_audio_default, vendor_fm_prop)
 
 allow hal_audio_default efs_file:dir search;
 allow hal_audio_default imei_efs_file:dir search;
