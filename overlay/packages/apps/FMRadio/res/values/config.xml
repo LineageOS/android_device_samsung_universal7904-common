@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The Samsung audio HAL loops the FM block to the output in FM mode -->
+    <string name="config_fmAudioHalOnParameters" translatable="false">l_fmradio_mode=on</string>
+    <string name="config_fmAudioHalOffParameters" translatable="false">l_fmradio_mode=off</string>
+</resources>
