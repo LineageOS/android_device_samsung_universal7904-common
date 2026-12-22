@@ -41,6 +41,8 @@ $(call soong_config_set,samsungCameraVars,usage_64bit,true)
 
 # Display
 TARGET_SCREEN_DENSITY := 420
+# libcsc defaults to scaler1, but only scaler0 exists
+$(call soong_config_set,libcsc,DEFAULT_CSC_HW,4)
 
 # Filesystem
 TARGET_USERIMAGES_USE_EXT4 := true
